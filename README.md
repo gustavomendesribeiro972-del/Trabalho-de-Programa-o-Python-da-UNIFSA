@@ -31,9 +31,9 @@ Principais Funções do Programa:
 
      -O que faz: Primeiro, você informa o ID do produto que deseja modificar. Se o ID for encontrado, ele mostra as informações atuais do produto e te dá um menu de opções para escolher o que atualizar: o Nome, o Preço ou o Estoque.
 
-    -Cuidado na Edição: Assim como no cadastro, ele verifica se o novo preço ou estoque que você digita é um número válido e não negativo, garantindo que as alterações sejam feitas corretamente.
+     -Cuidado na Edição: Assim como no cadastro, ele verifica se o novo preço ou estoque que você digita é um número válido e não negativo, garantindo que as alterações sejam feitas corretamente.
 
-  5. **Exclusão de Produto (deletar_produto)**
+  6. **Exclusão de Produto (deletar_produto)**
 
      -Essa função retira permanentemente um produto do sistema.
 
