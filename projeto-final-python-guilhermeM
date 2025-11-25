@@ -1,0 +1,171 @@
+#Sistema de Produtos
+
+produtos = {}                   #<===== BIBLIOTECA DE PRODUTOS PARA GUARDAR AS INFORMAÇÕES...
+id_do_produto = 1
+
+#Criar produtos novos
+def criar_produto():
+    global id_do_produto
+    
+    # Loop para garantir a entrada de dados válidos
+    while True:
+        try:
+            nome = input("Informe o Nome do Produto: ")
+            
+            # Repetição para o preço até que seja válido
+            while True:
+                try:
+                    preco = float(input("Informe o Preço do Produto: "))
+                    if preco < 0:
+                        print("O preço não pode ser negativo. Tente novamente.")
+                        continue
+                    break # Sai do loop de Preço se for válido
+                except ValueError:
+                    print("Valor Invalido para o Preço! Tente Novamente....")
+            
+            # Repetição para o estoque até que seja válido
+            while True:
+                try:
+                    estoque = float(input("Informe o estoque do produto: "))
+                    if estoque < 0:
+                        print("O estoque não pode ser negativo. Tente novamente.")
+                        continue
+                    break # Sai do loop de Estoque se for válido
+                except ValueError:
+                    print("Valor Invalido para o Estoque! Tente Novamente....")
+
+            # Se todos os inputs foram bem-sucedidos, sai do loop principal
+            break
+
+        except Exception as e:
+            # Esta parte só seria alcançada se o 'nome' causasse um erro inesperado,
+            # mas é bom ter uma exceção geral.
+            print(f"Ocorreu um erro inesperado: {e}")
+            return
+            
+    produtos[id_do_produto] = {
+        "nome" : nome ,
+        "preço" : preco ,
+        "estoque" : estoque
+    }
+    print(f"Produto '{produtos[id_do_produto]['nome']}' foi cadastrado com sucesso! (Id: {id_do_produto})")
+    id_do_produto += 1
+
+#Listar produtos já cadastrados pela biblioteca "produtos"
+def listar_produtos():
+    if not produtos:
+        print("Nenhum produto foi cadastrado...")
+        return
+    
+    for produtoid, dados in produtos.items():
+        print(f" Nome: {dados['nome']} | ID: {produtoid} | Média: {dados['preço']:.2f} | Estoque Atual: {dados['estoque']:.2f}")
+
+#Atualizar Informações de um Produto á cadastrado...
+def atualizar_produto():
+    id_do_produto = int(input("Informe o ID do Produto: "))
+    if id_do_produto not in produtos:
+         print(f"Produto de ID: {id_do_produto} não foi encontrado...")
+         return
+    else:
+        
+        print(f"O que você deseja atualizar do produto {id_do_produto}?")
+        produtos[id_do_produto]
+        print(f" Nome: {produtos[id_do_produto]['nome']} | ID: {id_do_produto} | Preço por Unidade: {produtos[id_do_produto]['preço']:.2f} | Estoque Atual: {produtos[id_do_produto]['estoque']:.2f}")
+        print("")
+        print("1. Nome")
+        print("2. Preço")
+        print("3. Estoque")
+        print("0. Sair")
+
+        opcao = int(input(": "))
+        if opcao == 1:
+                Nome = str(input("Informe o Novo Nome do Produto: "))
+                produtos[id_do_produto]['nome'] = Nome
+                print("Nome do produto atualizado com sucesso!")
+        elif opcao == 2:
+            while True:
+                try:
+                    while True:
+                        try:
+                            preco = float(input("Informe o Novo Preço do Produto: "))
+                            if preco < 0:
+                                print("O preço não pode ser negativo, Tente Novamente!")
+                                continue
+                            produtos[id_do_produto]['preço'] = preco
+                            print("Preço do produto atualizado com sucesso!")
+                            break
+                        except:
+                            print("Preço do produto Inválido! Tente Novamente com numeros!")
+
+                    break
+
+                except Exception as e:
+                # Exceção geral.
+                    print(f"Ocorreu um erro inesperado: {e}")
+                    return
+            
+        elif opcao == 3:
+            while True:
+                try:
+                    while True:
+                        try:
+                            estoque = float(input("Informe o novo Estoque do Produto: "))
+                            if preco < 0:
+                                print("O estoque não pode ser negativo, Tente Novamente!")
+                                continue
+                            produtos[id_do_produto]['estoque'] = estoque
+                            print("Estoque do produto atualizado com sucesso!")
+                            break
+                        except:
+                            print("Estoque do produto Inválido! Tente Novamente com numeros!")
+
+                    break
+
+                except Exception as e:
+                # Exceção geral.
+                    print(f"Ocorreu um erro inesperado: {e}")
+                    return
+                
+        elif opcao == 0:
+            print("Voltando pro Menu...")
+            return
+        else:
+            print("Opção Inválida, tente novamente...")
+
+#Deletar um produto==
+def deletar_produto():
+    id_do_produto = int(input("Informe o ID do produto a excluir: "))
+
+    if id_do_produto not in produtos:
+        print(f"Produto de ID: {id_do_produto} não encontrado.")
+        return
+    
+    print(f"Produto //{produtos[id_do_produto]['nome']}// excluído com sucesso!")
+    del produtos[id_do_produto]
+
+#Menu do programa#
+while True:
+    print("==::=Gerenciamento de Produtos=::==")
+    print(" ")
+    print("1 - Cadastrar produto")
+    print("2 - Listar produtos cadastrados")
+    print("3 - Atualizar produto")
+    print("4 - Excluir produto")
+    print(" ")
+    print("0 - Sair do programa")
+    
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        criar_produto()
+    elif opcao == "2":
+        listar_produtos()
+    elif opcao == "3":
+        atualizar_produto()
+    elif opcao == "4":
+        deletar_produto()
+    elif opcao == "0":
+        print("Saindo do Programa...")
+        break
+    else:
+        print("Opção inválida. Tente novamente.")
